@@ -17,7 +17,7 @@ public class EmployeeDataBase {
         Employee e1 = new Employee(1, "Employee1", 10000, Department.BACKEND, Arrays.asList(p1, p2));
         Employee e2 = new Employee(2, "Employee2", 20000, Department.FRONTEND, Arrays.asList(p3, p4));
         Employee e3 = new Employee(3, "Employee3", 30000, Department.ENGINEERING, Arrays.asList(p4, p5));
-        Employee e4 = new Employee(4, "Employee4", 40000, Department.BACKEND, Arrays.asList(p5, p6));
+        Employee e4 = new Employee(4, "Employee4", 40000, Department.IT, Arrays.asList(p5, p6));
         Employee e5 = new Employee(5, "Employee5", 50000, Department.ENGINEERING, Arrays.asList(p7, p8));
         Employee e6 = new Employee(6, "Employee6", 60000, Department.BACKEND, Arrays.asList(p9, p10));
         Employee e7 = new Employee(7, "Employee7", 70000, Department.IT, Arrays.asList(p1, p2));
