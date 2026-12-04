@@ -1,3 +1,4 @@
+import java.lang.reflect.Array;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -65,5 +66,53 @@ public class Practice {
                 .collect(Collectors.toList());
 //        collect1.forEach(e -> System.out.println(e.getEmployeeName() + " : " + e.getEmployeeSalary()));
 
+        //From the list of integers find the frequency of each element in a list
+        List<Integer> list4 = Arrays.asList(3, 2, 3, 4, 4, 1, 2, 1, 1, 1, 5, 6, 5);
+        Map<Integer, Long> map = list4.stream()
+                .collect(Collectors.groupingBy(i -> i, Collectors.counting()));
+//        System.out.println(map);
+
+        //given list of employees, count how many employees in each department
+        Map<Department, Long> map1 = employees.stream()
+                .collect(Collectors.groupingBy(e -> e.getEmployeeDepartment(), Collectors.counting()));
+//        System.out.println(map1);
+
+        //given list of transcations, find total value per category
+        //total summary of statistics
+        Map<Department, IntSummaryStatistics> collect2 = employees.stream()
+                .collect(Collectors.groupingBy(Employee::getEmployeeDepartment, Collectors.summarizingInt(Employee::getEmployeeSalary)));
+//        System.out.println(collect2);
+//        collect2.entrySet().stream()
+//                .forEach(e -> System.out.println(e.getKey() + " : " + e.getValue().getCount()));
+
+        //convert the list of employees to comma separated string of employees names
+        String collect3 = employees.stream()
+                .sorted(Comparator.comparing(Employee::getEmployeeName))
+                .map(e -> e.getEmployeeName())
+                .collect(Collectors.joining(","));
+//        System.out.println(collect3);
+
+        //common elements between two lists
+        List<Integer> li = Arrays.asList(1, 2, 3, 4);
+        List<Integer> l2 = Arrays.asList(3, 4, 5, 6);
+        List<Integer> list5 = li.stream()
+                .filter(e -> l2.contains(e))
+                .toList();
+//        System.out.println(list5);
+
+        //print all employees names- but very fast
+        List<String> employee = employees.parallelStream()
+                .map(e -> e.getEmployeeName()).toList();
+//        System.out.println(employee);
+
+        //compute total salary very fast
+        Integer collect4 = employees.parallelStream()
+                .collect(Collectors.summingInt(Employee::getEmployeeSalary));
+        System.out.println(collect4);
+
+        Integer reduce = employees.parallelStream()
+                .map(e -> e.getEmployeeSalary())
+                .reduce(0, (a, b) -> a + b);
+        System.out.println(reduce);
     }
 }
